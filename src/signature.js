@@ -52,7 +52,7 @@ function Signature(rs, i) {
         const publicKey = PublicKey(pubkey)
         assert(publicKey, 'pubkey required')
 
-        return secp256k1.verify(dataSha256, rs, publicKey.Q);
+        return secp256k1.ecdsaVerify(rs, dataSha256, publicKey.Q);
     };
 
     /** @deprecated
@@ -103,7 +103,7 @@ function Signature(rs, i) {
         let i2 = i;
         i2 -= 27;
         i2 = i2 & 3;
-        return PublicKey.fromBuffer(secp256k1.recover(dataSha256, rs, i2));
+        return PublicKey.fromBuffer(Buffer.from(secp256k1.ecdsaRecover(rs, i2, dataSha256)));
     };
 
     function toBuffer() {
@@ -201,12 +201,12 @@ Signature.signHash = function(dataSha256, privateKey, encoding = 'hex') {
     nonce = 0;
 
     while (true) {
-      secpsig = secp256k1.sign(dataSha256, privateKey.toBuffer(), {data: hash.sha256(Buffer.concat([dataSha256, new Buffer(nonce++)]))});
-      der = secp256k1.signatureExport(secpsig.signature);
+      secpsig = secp256k1.ecdsaSign(dataSha256, privateKey.toBuffer(), {data: hash.sha256(Buffer.concat([dataSha256, new Buffer(nonce++)]))});
+      der = Buffer.from(secp256k1.signatureExport(secpsig.signature));
       lenR = der[3];
       lenS = der[5 + lenR];
       if (lenR === 32 && lenS === 32) {
-        i = secpsig.recovery;
+        i = secpsig.recid;
         i += 4;  // compressed
         i += 27; // compact  //  24 or 27 :( forcing odd-y 2nd key candidate)
         break;
@@ -215,7 +215,7 @@ Signature.signHash = function(dataSha256, privateKey, encoding = 'hex') {
         console.log("WARN: " + nonce + " attempts to find canonical signature");
       }
     }
-    return Signature(secpsig.signature, i);
+    return Signature(Buffer.from(secpsig.signature), i);
 };
 
 Signature.fromBuffer = function(buf) {
