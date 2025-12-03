@@ -1,6 +1,6 @@
 {
   "name": "eosjs-ecc-native",
-  "version": "5.1.0",
+  "version": "5.1.1",
   "description": "Elliptic curve cryptography functions",
   "keywords": "ECC, Private Key, Public Key, Signature, AES, Encryption, Decryption",
   "main": "src/index.js",
@@ -27,7 +27,7 @@
     "create-hash": "^1.1.3",
     "create-hmac": "^1.1.6",
     "randombytes": "^2.0.5",
-    "secp256k1": "^3.5.2"
+    "secp256k1": "^5.0.1"
   },
   "license": "MIT",
   "devDependencies": {

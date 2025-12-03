@@ -64,7 +64,7 @@ function PrivateKey(d) {
             // S L O W in the browser
             return public_key
         }
-        return public_key = PublicKey.fromBuffer(secp256k1.publicKeyCreate(d));
+        return public_key = PublicKey.fromBuffer(Buffer.from(secp256k1.publicKeyCreate(d)));
     }
 
     function toBuffer() {

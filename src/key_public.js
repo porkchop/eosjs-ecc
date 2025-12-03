@@ -28,7 +28,7 @@ function PublicKey(Q, pubkey_prefix = 'EOS') {
 
     function toBuffer(_compressed = compressed) {
         if(!_compressed && compressed) {
-          return secp256k1.publicKeyConvert(Q, false);
+          return Buffer.from(secp256k1.publicKeyConvert(Q, false));
         }
         return Q;
     }
@@ -41,7 +41,7 @@ function PublicKey(Q, pubkey_prefix = 'EOS') {
     }
 
     function toUncompressed() {
-        return secp256k1.publicKeyConvert(Q, false);
+        return Buffer.from(secp256k1.publicKeyConvert(Q, false));
     }
 
     /** @deprecated */
@@ -53,7 +53,7 @@ function PublicKey(Q, pubkey_prefix = 'EOS') {
 
         offset = Buffer.concat([ toBuffer(), offset ])
         offset = hash.sha256( offset )
-        return PublicKey.fromBuffer(secp256k1.secretKeyTweakAdd(Q, offset))
+        return PublicKey.fromBuffer(Buffer.from(secp256k1.privateKeyTweakAdd(Q, offset)))
     }
 
     function toHex() {
